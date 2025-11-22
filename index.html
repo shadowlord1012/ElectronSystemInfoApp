@@ -5,16 +5,57 @@
             content="default-src 'self'; script-src 'self'">
         <meta http-equiv="X-Content-Security-Policy"
             content="default-src 'self'; script-src 'self'">
-        <title>Electon System Information Application</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Electron System Information Application</title>
+        <link rel="stylesheet" href="styles.css">
     </head>
     <body>
-        <!-- Basic testing of the values to display-->
-        <h1>System Information</h1>
-        <p>Platform: <span id="platform">-</span></p>
-        <p>Architecture: <span id="arch">-</span></p>
-        <p>CPU Cores: <span id="cpus">-</span></p>
-        <p>Total Memory: <span id="memory">-</span> MB</p>
+        <div class="container">
+            <header class="header">
+                <h1 class="title">
+                    <span class="title-icon">⚙️</span>
+                    System Information
+                </h1>
+                <p class="subtitle">Your system details at a glance</p>
+            </header>
+            
+            <main class="info-grid">
+                <div class="info-card">
+                    <div class="card-icon">💻</div>
+                    <div class="card-content">
+                        <h3 class="card-label">Platform</h3>
+                        <p class="card-value" id="platform">-</p>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-icon">🏗️</div>
+                    <div class="card-content">
+                        <h3 class="card-label">Architecture</h3>
+                        <p class="card-value" id="arch">-</p>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-icon">⚡</div>
+                    <div class="card-content">
+                        <h3 class="card-label">CPU Cores</h3>
+                        <p class="card-value" id="cpus">-</p>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-icon">💾</div>
+                    <div class="card-content">
+                        <h3 class="card-label">Total Memory</h3>
+                        <p class="card-value">
+                            <span id="memory">-</span>
+                            <span class="unit">MB</span>
+                        </p>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <script src="./renderer.js"></script>
     </body>
-    
-    <script src="./renderer.js"></script>
 </html>
