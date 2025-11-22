@@ -6,54 +6,142 @@
         <meta http-equiv="X-Content-Security-Policy"
             content="default-src 'self'; script-src 'self'">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Electron System Information Application</title>
+        <title>System Performance Monitor</title>
         <link rel="stylesheet" href="styles.css">
     </head>
     <body>
         <div class="container">
             <header class="header">
-                <h1 class="title">
-                    <span class="title-icon">⚙️</span>
-                    System Information
-                </h1>
-                <p class="subtitle">Your system details at a glance</p>
+                <div class="header-content">
+                    <div class="logo-section">
+                        <div class="title-group">
+                            <h1 class="title">System</h1>
+                            <p class="subtitle">Performance</p>
+                        </div>
+                    </div>
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text" id="hostname">Loading...</span>
+                    </div>
+                </div>
             </header>
             
-            <main class="info-grid">
-                <div class="info-card">
-                    <div class="card-icon">💻</div>
-                    <div class="card-content">
-                        <h3 class="card-label">Platform</h3>
-                        <p class="card-value" id="platform">-</p>
+            <main class="dashboard">
+                <!-- CPU Section -->
+                <section class="monitor-section">
+                    <h2 class="section-title">
+                        STATISTICS
+                    </h2>
+                    <div class="stats-grid">
+                        <div class="stat-card cpu-card">
+                            <div class="stat-header">
+                                <span class="stat-label">CPU Model</span>
+                            </div>
+                            <div class="stat-value" id="coreName">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Cores</span>
+                            </div>
+                            <div class="stat-value large" id="cpus">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Speed</span>
+                            </div>
+                            <div class="stat-value" id="coreSpeed">- <span class="unit">MHz</span></div>
+                        </div>
                     </div>
-                </div>
-                
-                <div class="info-card">
-                    <div class="card-icon">🏗️</div>
-                    <div class="card-content">
-                        <h3 class="card-label">Architecture</h3>
-                        <p class="card-value" id="arch">-</p>
+                </section>
+
+                <!-- Memory Section -->
+                <section class="monitor-section">
+                    <h2 class="section-title">
+                        MEMORY
+                    </h2>
+                    <div class="memory-container">
+                        <div class="memory-stats">
+                            <div class="memory-stat">
+                                <span class="memory-label">Total</span>
+                                <span class="memory-value" id="totalMemory">- GB</span>
+                            </div>
+                            <div class="memory-stat">
+                                <span class="memory-label">Used</span>
+                                <span class="memory-value used" id="usedMemory">- GB</span>
+                            </div>
+                            <div class="memory-stat">
+                                <span class="memory-label">Free</span>
+                                <span class="memory-value free" id="freeMemory">- GB</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="memoryProgress"></div>
+                            </div>
+                            <span class="progress-text" id="memoryPercent">0%</span>
+                        </div>
                     </div>
-                </div>
-                
-                <div class="info-card">
-                    <div class="card-icon">⚡</div>
-                    <div class="card-content">
-                        <h3 class="card-label">CPU Cores</h3>
-                        <p class="card-value" id="cpus">-</p>
+                </section>
+
+                <!-- Operating System Section -->
+                <section class="monitor-section">
+                    <h2 class="section-title">
+                        OPERATING SYSTEM
+                    </h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Platform</span>
+                            </div>
+                            <div class="stat-value" id="platform">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">OS Type</span>
+                            </div>
+                            <div class="stat-value" id="type">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Release</span>
+                            </div>
+                            <div class="stat-value" id="release">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Version</span>
+                            </div>
+                            <div class="stat-value" id="versionNumber">-</div>
+                        </div>
                     </div>
-                </div>
-                
-                <div class="info-card">
-                    <div class="card-icon">💾</div>
-                    <div class="card-content">
-                        <h3 class="card-label">Total Memory</h3>
-                        <p class="card-value">
-                            <span id="memory">-</span>
-                            <span class="unit">MB</span>
-                        </p>
+                </section>
+
+                <!-- System Info Section -->
+                <section class="monitor-section">
+                    <h2 class="section-title">
+                        SYSTEM INFO
+                    </h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Architecture</span>
+                            </div>
+                            <div class="stat-value" id="arch">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Hostname</span>
+                            </div>
+                            <div class="stat-value" id="hostName">-</div>
+                        </div>
+                        <div class="stat-card uptime-card">
+                            <div class="stat-header">
+                                <span class="stat-label">System Uptime</span>
+                            </div>
+                            <div class="stat-value" id="upTime">-</div>
+                        </div>
                     </div>
-                </div>
+                </section>
             </main>
         </div>
         <script src="./renderer.js"></script>
